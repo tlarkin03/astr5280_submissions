@@ -15,7 +15,7 @@ sim.add(m=9.54e-4, a=5.20, e=0.048) # Jupiter
 sim.add(m=2.86e-4, a=9.58, e=0.054, f=2.0) # Saturn, starting 2 rad ahead in true anomaly
 
 sim.move_to_com()
-sim.integrator = "ias15"
+sim.integrator = "whfast"
 
 ''' This prints a, e, P for each planet
 for i, p in enumerate(sim.particles[1:], start=1):
@@ -23,7 +23,7 @@ for i, p in enumerate(sim.particles[1:], start=1):
     print(f"particle {i}: a = {o.a:.3f} AU, e = {o.e:.3f}, P = {o.P:.2f} yr")
 '''
 
-times = np.linspace(0, 60, 3000) # yr
+times = np.linspace(0, 1e4, 3000) # yr
 xy = np.empty((len(times), 3, 2))
 E0 = sim.energy()
 
@@ -72,9 +72,9 @@ sim2.move_to_com()
 sim2.integrator = "ias15"
 o = sim2.particles[2].orbit(primary=sim2.particles[0])
 print(f"test particle: a = {o.a:.4f} AU, e = {o.e:.1e}")
-sim2.integrate(100)
+sim2.integrate(1000)
 o = sim2.particles[2].orbit(primary=sim2.particles[0])
 4
-print(f"after 100 yr: a = {o.a:.4f} AU, e = {o.e:.4f} (Jupiter has excited a small eccentricity)")
+print(f"after 1000 yr: a = {o.a:.4f} AU, e = {o.e:.4f} (Jupiter has excited a small eccentricity)")
 
 plt.show()
